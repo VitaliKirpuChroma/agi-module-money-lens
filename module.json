@@ -1,0 +1,25 @@
+{
+  "manifest": 1,
+  "id": "money-lens",
+  "name": "Money Lens",
+  "version": "0.1.0",
+  "description": "Budgeting from your bank's export files, on your own computer: categorised spending, subscriptions and price rises, budgets and a balance forecast. No bank login, no cloud.",
+  "author": "SINNON.NET",
+  "homepage": "https://github.com/VitaliKirpuChroma/agi-module-money-lens",
+  "license": "MIT",
+  "run": ["python", "main.py"],
+  "needs": ["python"],
+  "ui": "/ui/",
+  "settings": [
+    {"key": "home_currency", "label": "Home currency", "default": "EUR", "help": "The three-letter currency your accounts are in, like EUR, GBP or USD. Summaries and budgets count this currency."},
+    {"key": "month_start_day", "label": "Month starts on day", "type": "number", "default": "1", "help": "The day your budget month starts, like 25 if you are paid on the 25th (1 to 28)."},
+    {"key": "import_folder", "label": "Import folder", "default": "", "help": "Where relative paths for imports are looked up. Empty: your Downloads folder."},
+    {"key": "export_folder", "label": "Report folder", "default": "", "help": "Where reports and CSV exports are written. Empty: the AGI's work folder."}
+  ],
+  "events": [
+    {"type": "import_done", "about": "A bank export was imported (text: rows added and skipped; name: the file)."},
+    {"type": "budget_exceeded", "about": "A category went over its monthly budget (key: the category)."},
+    {"type": "new_subscription", "about": "A new recurring subscription was found (name: the merchant, text: amount, yearly cost, next date)."},
+    {"type": "price_increase", "about": "A subscription or bill got more expensive (name: the merchant, text: old and new price)."}
+  ]
+}

@@ -1,0 +1,5 @@
+Datum	Naam / Omschrijving	Rekening	Tegenrekening	Code	Af Bij	Bedrag (EUR)	Mutatiesoort	Mededelingen
+20261103	Albert Heijn 1403	NL20INGB0001234567		BA	Af	23,45	Betaalautomaat	Pasvolgnr:001
+20261104	Werkgever BV	NL20INGB0001234567	NL91ABNA0417164300	GT	Bij	2.750,00	Overschrijving	Salaris november
+20261105	NS Reizigers	NL20INGB0001234567		BA	Af	12,30	Betaalautomaat	Pasvolgnr:001
+20261112	Ziggo Services BV	NL20INGB0001234567	NL12RABO0123456789	IC	Af	54,00	Incasso	Abonnement
