@@ -188,7 +188,7 @@
     for (const d of i.duplicates || []) items.push(['⧉', `Possible duplicate: ${d.description.slice(0, 50)}, ${money(-d.amount)} on ${d.dates.join(' and ')}`]);
     for (const r of i.price_rises || []) items.push(['▲', `${r.name} went up from ${money(r.from)} to ${money(r.to)} (${money(r.yearly_extra)} more a year)`]);
     for (const f of i.forgotten || []) items.push(['?', `${f.name}: ${money(-f.amount * 100)} ${f.cadence} since ${f.first}, never changed. Still using it?`]);
-    if (i.uncategorised) items.push(['·', `${i.uncategorised} transactions have no category yet`]);
+    if (i.uncategorised) items.push(['·', i.uncategorised === 1 ? "1 transaction has no category yet" : `${i.uncategorised} transactions have no category yet`]);
     return card('Worth a look', items.length ? h('ul', { class: 'ml-insights' }, items.map(([icon, text]) => h('li', null, h('span', { text: icon }), h('span', { text })))) : empty('Nothing stands out this month.'));
   }
 
